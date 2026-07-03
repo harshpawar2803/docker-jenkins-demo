@@ -11,7 +11,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                url: 'https://github.com/harshpawar2803/docker-jenkins-demo.git'
+                    url: 'https://github.com/harshpawar2803/docker-jenkins-demo.git'
             }
         }
 
@@ -45,12 +45,10 @@ pipeline {
     }
 
     post {
-        success {
-            echo 'Docker image pushed successfully!'
-        }
-
         always {
             sh 'docker logout'
         }
     }
+
+
 }
